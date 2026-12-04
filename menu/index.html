@@ -31,7 +31,8 @@
   .home-header { text-align: center; margin-bottom: 40px; }
   .home-logo { font-size: 30px; font-weight: 800; color: #5b3fb0; }
   .home-sub { font-size: 15px; color: #7a6ea8; margin-top: 8px; }
-  .home-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  /* 🆕 (4747_ 決めたこと1) minmax(0, 1fr)＝札の中身の長さで列が広がらない＝8枚とも同じ幅（1fr は中身の最小の幅より狭くならない・MDN minmax） */
+  .home-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
   .home-note { margin-top: 22px; text-align: center; font-size: 13px; color: #7a6ea8; line-height: 1.7; }
   .home-card {
     height: 210px; border-radius: 22px;
@@ -78,12 +79,17 @@
      ほかの4枚と寸法は共有しない＝この行だけの見た目。読めないうちは hidden＝行ごと出ない（＝今までどおりのボタン）。 */
   .home-stamp { font-size: 15px; font-weight: 700; color: #fff; background: rgba(0,0,0,.16);
                 padding: 3px 12px; border-radius: 999px; margin-top: 2px; white-space: nowrap; line-height: 1.4;
-                text-align: center; }
+                text-align: center;
+                /* 🆕 (4747_ 決めたこと1) 札の幅の中に収める（1行目の日時は1行・はみ出す分は「…」） */
+                max-width: calc(100% - 16px); box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; }
   /* (1269_/D-327) 状態の出し分け＝取込中は濃いめの帯／失敗は白地に赤字（遠目でも「赤い＝いつもと違う」と分かる）。
      ボタン4枚の寸法・色・絵・並びは変えない＝この1行の中だけの見た目。 */
   .home-stamp.run { background: rgba(0,0,0,.28); }
   .home-stamp.ng  { background: #fff; color: #c62828; }
-  .home-stamp .kd-sub { display: block; font-size: 13px; font-weight: 700; line-height: 1.35; }
+  /* 🆕 (4747_ 決めたこと1) 知らせの行は札の幅の中で折り返す（最大2行・はみ出す分は「…」） */
+  .home-stamp .kd-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+                        white-space: normal; overflow-wrap: anywhere; font-size: 13px; font-weight: 700; line-height: 1.35; }
+  .home-stamp .kd-sub[hidden] { display: none; }
   /* (1271_/D-328) 取込中の見せ方＝くるくる＋横棒＋「あと約○分」。
      数字は谷川さんが調整ページ（P004_カイポケ取込中の見た目調整_案B_2026-07-28.html）で実測して確定。
      14px／線3px／すき間7px／字15px／帯 rgba(0,0,0,.28)／横棒 太さ8px・下から0px・左右0px・角0px・白／
@@ -101,8 +107,8 @@
   .bar.fin { transition: width .45s ease-out; }   /* 本当に終わったときだけ 100% まで一気に */
   .bar-cap { position: absolute; right: 12px; bottom: 11px; font-size: 13px;
              font-weight: 700; color: rgba(255,255,255,.95); }
-  @media (max-width: 920px) { .home-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .home-grid { grid-template-columns: 1fr; } .home-card { height: 150px; } }
+  @media (max-width: 920px) { .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .home-grid { grid-template-columns: minmax(0, 1fr); } .home-card { height: 150px; } }
   /* ===== はめ込み画面（iframe） ===== */
   #frame-screen { display: none; height: 100vh; flex-direction: column; }
   #frame-bar {
