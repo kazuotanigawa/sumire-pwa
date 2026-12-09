@@ -269,7 +269,7 @@
             try { pinInput.focus(); } catch (e) {}
           })
           .catch(function () {
-            pinMsg.textContent = 'つながりませんでした。電波の良いところでもう一度お試しください。それでも解決しない場合は、⚠️ エラーコード 1005 が発生しました。谷川さんに連絡してください。';
+            pinMsg.textContent = 'つながりませんでした。電波の良いところでもう一度お試しください。それでも解決しない場合は、谷川さんに連絡してください（⚠️ エラーコード 1005）。';
             pinBtn.disabled = false;
             pinBtn.textContent = '開始する';
           });
