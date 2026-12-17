@@ -430,8 +430,11 @@
     function openInFrame(view, title) {
       // 🆕 (2087_/便AR) 📥 変更内容入力＝窓の見分けは 'entry'／GAS に渡す名前は 'todo'（食い違うので1行だけ分ける）。
       //   🚨 住所も合言葉もここに1文字も書かない＝EXEC をそのまま使う（G-308／D-123）。
+      // 🆕 (出す_5087・決定メモ 5087_ 決めたこと5) 🩺 看護定期訪問だけは、看護定期訪問の入れ物の入口 EXEC_TEIKI を開く（ほかの札は EXEC のまま）。
+      //   FAX 送付状から戻るときの 'teiki&ym=…（&try=1）' も同じ入口へ送る（月と試しの印はそのまま付ける）。
       var src = (view === 'change') ? '../index.html?view=pc&go=cr'
               : (view === 'entry')  ? (EXEC + '?view=todo')
+              : (view === 'teiki' || view.indexOf('teiki&') === 0) ? (EXEC_TEIKI + '?view=' + view)
               : (EXEC + '?view=' + view);
       if (SHELL_MULTI_FRAME) shellShowPane_(view, src);
       else { appFrame.src = src; shellWaitArm_(appFrame); shellWaitSync_(); }   // 🆕 (3583_) 札が切の道も、読み終わるまで犬を出す
