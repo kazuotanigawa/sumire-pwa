@@ -280,6 +280,176 @@
         if (ev.key === 'Enter') { ev.preventDefault(); submitPin(); }
       });
 
+      // ================================================================================
+      // (出す_5115) 担当者会議の録音を、この入れ物の頁で録る（決定メモ 5115_）。
+      //   中の画面（Google の枠の中）はマイクを使えない（枠の allow に microphone が無い・G-2214）。
+      //   中の画面から「録音を始める・一時停止・再開・区切りを出す・止める」を postMessage で受け、
+      //   区切りの音声（ArrayBuffer）を送り主の窓（ev.source）へ返す。
+      //   通すのは次の5つを【全部】みたすときだけ。1つでも欠けたら黙って捨てる
+      //   （パソコンの外枠 menu/index.html の sumire-nav と同じ作法・D-690）。
+      //     ①送り主が Google の画面（isGasOrigin＝menu/index.html と同じ判定）
+      //     ②中身がオブジェクト（null・配列・文字は捨てる）
+      //     ③種類の欄 type が 'sumire-rec'
+      //     ④op が start・pause・resume・flush・stop のどれか
+      //     ⑤録音を見分ける番号 id が決めた形（英数字と _ - の8〜64字。start 以外は、今の録音の番号と送り主の窓が同じとき）
+      //   返す宛先は ev.origin（'*' は使わない・D-325）。
+      //   🚨 画面の字は1字も足さない（知らせは中の画面の今の字を使う）。
+      //   🚨 住所も鍵の文字列も1文字も書かない（置き場は data-exec の1か所のまま・G-308／D-123）。
+      //   🚨 中は try で包む＝ここの例外で頁全体を止めない。
+      // ================================================================================
+      function isGasOrigin(o) {
+        o = String(o);
+        return o === 'https://script.google.com' || /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/.test(o);
+      }
+      var REC = null;   // 今の録音（同時に1つだけ）
+      var REC_OPS = { start: 1, pause: 1, resume: 1, flush: 1, stop: 1 };
+
+      function recSend(r, msg, xfer) {
+        msg.type = 'sumire-rec';
+        msg.id = r.id;
+        try { if (xfer) r.src.postMessage(msg, r.origin, xfer); else r.src.postMessage(msg, r.origin); } catch (e) {}
+      }
+      function recWakeOn(r) {
+        try {
+          if ((r.wake && !r.wake.released) || !navigator.wakeLock || !navigator.wakeLock.request) return;
+          navigator.wakeLock.request('screen').then(function (w) {
+            if (REC === r && !r.paused) { r.wake = w; } else { try { w.release(); } catch (e2) {} }
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      function recWakeOff(r) {
+        try { if (r.wake) r.wake.release(); } catch (e) {}
+        r.wake = null;
+      }
+      /** マイクの使用を終え、画面を点けたままにする設定を解除する（録音を続けたままにしない）。 */
+      function recRelease(r) {
+        recWakeOff(r);
+        try { if (r.stream) r.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        r.stream = null;
+        if (REC === r) REC = null;
+      }
+      /** 返さずに止める（中の画面を読み直したとき・頁を閉じるとき・次の録音が来たとき）。 */
+      function recAbort(r) {
+        try {
+          if (r.rec && r.rec.state !== 'inactive') {
+            r.rec.ondataavailable = null;
+            r.rec.onstop = null;
+            r.rec.stop();
+          }
+        } catch (e) {}
+        recRelease(r);
+      }
+      function recPickMime(list) {
+        if (!Array.isArray(list)) return '';
+        for (var i = 0; i < list.length && i < 8; i++) {
+          var m = list[i];
+          if (typeof m !== 'string' || m.length > 60) continue;
+          try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {}
+        }
+        return '';
+      }
+      function recNum(v, lo, hi, def) {
+        return (typeof v === 'number' && isFinite(v) && v >= lo && v <= hi) ? v : def;
+      }
+      /** 区切りを順に返す（Blob を ArrayBuffer に直す間に順が入れ替わらないよう、1本の列でつなぐ）。 */
+      function recQueueData(r, blob, mime) {
+        r.chain = r.chain.then(function () {
+          if (!blob || !blob.size) return;
+          return (blob.arrayBuffer ? blob.arrayBuffer() : new Response(blob).arrayBuffer()).then(function (buf) {
+            recSend(r, { op: 'data', buf: buf, mime: String(blob.type || mime || '') }, [buf]);
+          });
+        }).catch(function () {});
+      }
+      /** マイクが止まった（画面のロック・ほかのアプリへの切り替え・電話など）＝中の画面へ知らせる。 */
+      function recLost(r) {
+        if (REC !== r || r.paused || !r.rec) return;
+        recSend(r, { op: 'muted' });
+      }
+      function recStart(ev, d) {
+        if (REC) recAbort(REC);
+        var r = { id: d.id, src: ev.source, origin: ev.origin, stream: null, rec: null,
+                  chain: Promise.resolve(), wake: null, paused: false };
+        REC = r;
+        recSend(r, { op: 'ack' });   // 受け付けた（許可の確認が出ても、中の画面は待つ）
+        if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || typeof MediaRecorder === 'undefined') {
+          REC = null;
+          recSend(r, { op: 'error', name: 'NoRecorder' });
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          if (REC !== r) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e0) {} return; }
+          r.stream = stream;
+          var mime = recPickMime(d.mimes);
+          var opt = { audioBitsPerSecond: recNum(d.bps, 8000, 256000, 32000) };
+          if (mime) opt.mimeType = mime;
+          var rec;
+          try { rec = new MediaRecorder(stream, opt); } catch (e1) { rec = new MediaRecorder(stream); }
+          r.rec = rec;
+          rec.ondataavailable = function (e) { if (REC === r || r.stopping) recQueueData(r, e.data, rec.mimeType || mime); };
+          try {
+            stream.getAudioTracks().forEach(function (t) {
+              t.addEventListener('mute', function () { recLost(r); });
+              t.addEventListener('ended', function () { recLost(r); });
+            });
+          } catch (e2) {}
+          rec.start(recNum(d.slice, 1000, 60000, 30000));
+          recWakeOn(r);
+          recSend(r, { op: 'started', mime: String(rec.mimeType || mime || '') });
+        }).catch(function (e) {
+          if (REC === r) REC = null;
+          recSend(r, { op: 'error', name: String((e && e.name) || 'Error').slice(0, 40) });
+        });
+      }
+      function recStop(r) {
+        var rec = r.rec;
+        if (!rec || rec.state === 'inactive') { recRelease(r); recSend(r, { op: 'stopped' }); return; }
+        r.stopping = true;
+        rec.onstop = function () {
+          r.chain.then(function () { recSend(r, { op: 'stopped' }); recRelease(r); });
+        };
+        try { rec.stop(); } catch (e) { recRelease(r); recSend(r, { op: 'stopped' }); }
+      }
+      function recOnMessage(ev) {
+        if (window.top !== window.self) return;                                 // この頁がほかの頁の枠に入れられているときは受けない
+        if (!isGasOrigin(ev.origin)) return;                                    // ①
+        var d = ev.data;
+        if (!d || typeof d !== 'object' || Array.isArray(d)) return;            // ②
+        if (d.type !== 'sumire-rec') return;                                    // ③
+        if (typeof d.op !== 'string' || !REC_OPS.hasOwnProperty(d.op)) return; // ④
+        if (typeof d.id !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(d.id)) return;  // ⑤
+        if (!ev.source) return;
+        if (d.op === 'start') { recStart(ev, d); return; }
+        var r = REC;
+        if (!r || r.id !== d.id || r.src !== ev.source) return;                 // ⑤ 今の録音だけ
+        if (d.op === 'stop') { recStop(r); return; }
+        if (!r.rec) return;                                                     // 録音がまだ始まっていない
+        if (d.op === 'flush') {
+          try { if (r.rec.state === 'recording') r.rec.requestData(); } catch (e) {}
+        } else if (d.op === 'pause') {
+          // 区切りは中の画面が pause の前に flush で頼む（MediaRecorder の pause と同じく、ここでは出さない）
+          try { r.rec.pause(); } catch (e4) {}
+          r.paused = true;
+          recWakeOff(r);
+        } else if (d.op === 'resume') {
+          var gone = false;
+          try { gone = r.stream.getAudioTracks().some(function (t) { return t.readyState === 'ended'; }); } catch (e5) {}
+          if (gone) { recSend(r, { op: 'error', name: 'Ended' }); return; }
+          try { r.rec.resume(); } catch (e6) {}
+          r.paused = false;
+          recWakeOn(r);
+        }
+      }
+      window.addEventListener('message', function (ev) {
+        try { recOnMessage(ev); } catch (e) {}
+      });
+      // 中の画面を読み直したとき・頁を閉じるときは録音を止めてマイクを離す（決定メモ 5115_ 決めたこと7）。
+      if (iframe) iframe.addEventListener('load', function () { try { if (REC) recAbort(REC); } catch (e) {} });
+      window.addEventListener('pagehide', function () { try { if (REC) recAbort(REC); } catch (e) {} });
+      // 頁が前面に戻ったら、画面を点けたままにする設定をかけ直す（頁が隠れると、この設定は自動で解除される）。
+      document.addEventListener('visibilitychange', function () {
+        try { if (document.visibilityState === 'visible' && REC && REC.rec && !REC.paused) recWakeOn(REC); } catch (e) {}
+      });
+
       // ── ここが入口 ──
       var tk = lsGet(LS_TK);
       if (tk && !askAgain()) {
