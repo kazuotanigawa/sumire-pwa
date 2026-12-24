@@ -612,15 +612,30 @@
       openInFrame('change', '📝 変更報告入力');   // 🆕 (2161_/D-858) 帯の題名（下の「もう出ているか」の見分け＝同じ字・2か所そろえる）
     });
     // ◀ メニューに戻る（iframe を止めてメニューへ）
-    //   🚨 (2006_/便2) ここは【1バイトも変えていない】。持ち続ける窓は #app-frame とは別の窓なので、
-    //      この行で止まるのは今までどおり「使い捨ての窓（📊／👥、札が切なら4枚とも）」だけ。
-    //      ＝持ち続ける窓を止めない決まりは、作りそのもので満たされている（余分な分かれ道を足さない）。
+    //   (2006_/便2) 持ち続ける窓は #app-frame とは別の窓なので、
+    //      ここで止まるのは今までどおり「使い捨ての窓（📊／👥、札が切なら4枚とも）」だけ。
+    //      ＝持ち続ける窓を止めない決まりは、作りそのもので満たされている。
+    //   (出す_5289・決定メモ 5289_ 決めたこと5) 看護定期訪問が出ている時だけ、先に読み先を空にし、空の頁の load を受けてから隠す。
+    //      先に隠すと、入力の途中でブラウザが引き止めた時に「キャンセル」を選んでも、入力の残った画面が隠れたままになるため。
+    //      「キャンセル」の時は load が来ないので、画面も入力もそのまま残る（もう一度押せば同じ流れになる）。ほかの画面は今までの順のまま。
+    var shellBackAsk_ = false;                // 「◀ メニュー」を押して、空の頁の load を待っている
+    function shellIsTeiki_() { return /^teiki(&|$)/.test(shellCur_); }
+    appFrame.addEventListener('load', function () {
+      if (!shellBackAsk_) return;
+      shellBackAsk_ = false;
+      if (!shellIsTeiki_()) return;           // 「キャンセル」の後に、別の画面へ移った時の load では隠さない
+      try { if (appFrame.contentWindow.location.href !== 'about:blank') return; } catch (e) { return; }
+      frameScreen.style.display = 'none';
+      menuScreen.style.display = 'flex';
+      shellPmPaint_();                        // 窓の題名と帯は、隠した後の形で塗り直す
+    });
     document.getElementById('back-btn').addEventListener('click', function () {
+      if (shellIsTeiki_()) { shellBackAsk_ = true; appFrame.src = ''; return; }
       frameScreen.style.display = 'none';
       menuScreen.style.display = 'flex';
       appFrame.src = '';
     });
-    // 🆕 (4331_/出す_4331) ◀ メニューで重ねた伝言も閉じる（上の受け手は1バイトも変えない＝受け手をもう1つ足すだけ）。
+    // 🆕 (4331_/出す_4331) ◀ メニューで重ねた伝言も閉じる（受け手をもう1つ足すだけ）。
     document.getElementById('back-btn').addEventListener('click', function () { shellPmClose_(); });
 
     // ================================================================================
