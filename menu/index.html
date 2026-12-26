@@ -898,7 +898,7 @@
         var d = ev.data;
         if (!d || typeof d !== 'object' || Array.isArray(d)) return;           // ②
         if (d.type !== 'sumire-nav') return;                                   // ③
-        if (d.to !== 'change-report' && d.to !== 'menu' && d.to !== 'dashboard' && d.to !== 'change-entry' && d.to !== 'yotei-check' && d.to !== 'yotei-run' && d.to !== 'ask-ticket' && d.to !== 'inst-renew' && d.to !== 'list-compare' && d.to !== 'lcmp-run' && d.to !== 'phone-memo' && d.to !== 'self-pay' && d.to !== 'fx-run' && d.to !== 'teiki' && d.to !== 'teiki-fax') return;  // ④（🆕 4146_ で teiki と teiki-fax・🆕 3360_ で self-pay・🆕 3141_ で fx-run・🆕 2838_ で phone-memo・2087_/便AR で change-entry・🆕 2312_ で yotei-check・🆕 2318_ で yotei-run・🆕 2597_ で ask-ticket・🆕 2680_ で inst-renew と list-compare・🆕 2776_ で lcmp-run を足した）
+        if (d.to !== 'change-report' && d.to !== 'menu' && d.to !== 'dashboard' && d.to !== 'change-entry' && d.to !== 'yotei-check' && d.to !== 'yotei-run' && d.to !== 'irenew-run' && d.to !== 'ask-ticket' && d.to !== 'inst-renew' && d.to !== 'list-compare' && d.to !== 'lcmp-run' && d.to !== 'phone-memo' && d.to !== 'self-pay' && d.to !== 'fx-run' && d.to !== 'teiki' && d.to !== 'teiki-fax') return;  // ④（🆕 4146_ で teiki と teiki-fax・🆕 3360_ で self-pay・🆕 3141_ で fx-run・🆕 2838_ で phone-memo・2087_/便AR で change-entry・🆕 2312_ で yotei-check・🆕 2318_ で yotei-run・🆕 2597_ で ask-ticket・🆕 2680_ で inst-renew と list-compare・🆕 2776_ で lcmp-run を足した）
         // 窓が出ていないときは受けない（＝メニューを見ているだけのときは何も起きない）。
         //   🚨 出ていない状態は CSS 側（#frame-screen{display:none}）なので、いまの見た目で見る。
         if (getComputedStyle(frameScreen).display === 'none') return;
@@ -1008,6 +1008,14 @@
           if (nowRun - (window.__ycRunLastAt || 0) < 10000) return;   // 前に開いた時刻はこの枝の中だけで持つ（ほかの行は変えない）
           window.__ycRunLastAt = nowRun;
           location.href = 'sumire-yotei:run';
+        } else if (d.to === 'irenew-run') {
+          // 🆕 (出す_5414) 📮 指示書更新の「🔄 最新情報に更新」＝このパソコンのカイポケ取込を起こす合図を開く（下の lcmp-run と同じ合図・同じ3つの守り）。
+          //   🚨 【else if の連鎖の中】に置く（最後の else の後ろだと「メニューに戻る」に化ける）。
+          if (frameTitle.textContent !== '📮 指示書更新') return;
+          var nowIr = Date.now();
+          if (nowIr - (window.__irRunLastAt || 0) < 10000) return;   // 前に開いた時刻はこの枝の中だけで持つ
+          window.__irRunLastAt = nowIr;
+          location.href = 'sumire-kaipoke:run';
         } else if (d.to === 'lcmp-run') {
           // 🆕 (2776_/出す_2760) 🔍 リスト・カイポケ比較の「🔄 最新情報で比較」＝このパソコンのカイポケ取込を起こす合図を開く（カイポケ取込のカードと同じ合図）。
           //   守りは上の yotei-run の枝と同じ3つ＝(a) いま比較を出しているときだけ（list-compare の枝と同じ字）(b) 前に開いてから10秒は何もしない (c) location.href。
