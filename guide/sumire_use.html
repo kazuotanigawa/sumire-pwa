@@ -27,7 +27,7 @@
     --c-shoot:#2ec4b6; --c-report:#b39ddb; --c-sched:#ffb74d; --c-notice:#f48fb1;
   }
   *{box-sizing:border-box;}
-  body{
+  body{word-break:keep-all; overflow-wrap:anywhere; line-break:strict; 
     margin:0; padding:20px 16px 40px; background:var(--bg); color:var(--ink);
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
     font-size:17px; line-height:1.85; -webkit-text-size-adjust:100%;
@@ -77,216 +77,226 @@
     h2{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
     .note,.stop,.know,li,table,.menu{break-inside:avoid; page-break-inside:avoid;}
   }
+  @media (max-width:340px){ th{white-space:normal;} }
+  .nb{white-space:nowrap;}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<h1>Sumire+ の使い方</h1>
-<p class="lead">携帯（スマホ）用</p>
+<h1>Sumire+ の<wbr>使い方</h1>
+<p class="lead">携帯<wbr><span class="nb">（スマホ）</span><wbr>用</p>
 
-<h2>0. 開き方とメニュー</h2>
+<h2>0. 開き方と<wbr>メニュー</h2>
 
 <div class="know">
-  <p><b>ホーム画面の「Sumire+」のアイコン</b>を押して開きます。<br>
-     （ブラウザからではなく、<b>アイコンから</b>開いてください。いちばん早く開きます）</p>
-  <p><b>開くのに 8〜9秒かかることがあります。</b>「読み込み中…」の間はお待ちください。</p>
-  <p><span class="big">6桁のパスワードをまた聞かれても、故障ではありません。</span><br>
-     開き方（<b>Safari</b>・<b>ホーム画面のアイコン</b>・<b>LINE ワークスの中</b>）ごとに、
-     <b>最初の1回だけ</b>聞かれます。2回目からは聞かれません。</p>
+  <p><b>ホーム画面の<wbr><span class="nb">「Sumire+」</span>の<wbr>アイコン</b>を<wbr>押して<wbr>開きます。<br>
+     <wbr><span class="nb">（ブラウザからではな</span>く、<b>アイコンから</b><span class="nb">開いてください</span>。<wbr>いちばん早く<wbr>開きます）</p>
+  <p><b>開くのに<wbr> 8〜9秒かかることがあります。</b><span class="nb">「読み込み中…」</span>の<wbr>間は<wbr>お待ちください。</p>
+  <p><span class="big">6桁の<wbr>パスワードの<wbr>入力を<wbr>もう<wbr>一度<wbr>求められても、<wbr>故障ではありません。</span><br>
+     開き方<wbr>（<b>Safari</b>・<b>ホーム画面の<wbr>アイコン</b>・<b>LINE WORKS 内</b>）<wbr>ごとに、<wbr>
+     <b>最初の<wbr>1回だけ</b>入力が<wbr>必要です。<wbr>2回目からは<wbr>不要です。</p>
 </div>
 
-<p>開くと、<b>ボタンが5つ</b>並んでいます。</p>
+<p>開くと、<b>ボタンが<wbr>5つ</b>並んでいます。</p>
 
 <div class="menu">
-  <div><b>📸 撮影</b>　… 保険証・指示書・処置の写真などを送信</div>
+  <div><b>📸 撮影</b>　… 保険証・処置写真・お薬手帳などを撮影して送信</div>
   <div><b>📝 変更報告</b>　… 訪問予定やケアマネの変更を報告</div>
   <div><b>📅 予定表</b>　… 毎日の訪問予定表を見る</div>
   <div><b>📢 お知らせ</b>　… 事務所からの連絡の確認・登録</div>
-  <div><b>🧮 料金表</b>　… 介護保険・医療保険などの料金の確認と計算（<a href="sumire_ryokin.html">使い方</a>）</div>
+  <div><b>🧮 料金表</b>　… 介護保険・医療保険などの料金の確認と計算<span class="nb">（<a href="sumire_ryokin.html">使い方</a>）</span></div>
 </div>
-<p style="word-break:keep-all; overflow-wrap:anywhere;">日時の<wbr>確認が<wbr>必要な<wbr>利用者が<wbr>いるときは、<wbr>メニューの<wbr>上の方に<wbr><b>［定期訪問の<wbr>日時の確認］</b>が<wbr>表示されます<wbr>（<a href="sumire_teiki.html">使い方</a>）。</p>
+<p>日時の<wbr>確認が<wbr>必要な<wbr>利用者が<wbr>いる<wbr>ときは、<wbr>メニューの<wbr>上部に<b><span class="nb">［定期訪問の日時の確認］</span></b>が<wbr>表示されます<wbr><span class="nb">（<a href="sumire_teiki.html">使い方</a>）</span>。</p>
 
 <div class="note">
-  どの画面からでも、いちばん下の <b>［← メニューに戻る］</b> で最初に戻れます。
+  画面のいちばん下の <b><span class="nb">［← メニューに戻る］</span></b> を押すと、最初の画面に戻ります。<br>
+  入力や確認の画面では、<b><span class="nb">［← 戻る］</span></b>・<b><span class="nb">［← 修正する］</span></b>・<b><span class="nb">［← 入力に戻る］</span></b> を押すと、1つ前の画面に戻ります。
 </div>
 
-<h2 class="shoot">1. 📸 撮影 — 書類や写真の送信</h2>
+<h2 class="shoot">1. 📸 撮影 — 書類や<wbr>写真の<wbr>送信</h2>
 
 <h3>手順</h3>
 <ol>
-  <li>メニューの <b>［📸 撮影］</b> を押す</li>
-  <li><b>① 撮影者</b>　… <b>自分の名前が最初から入っています</b>（変更できません）</li>
-  <li><b>② 利用者</b>　… <b>🔍 名前で検索</b> に名前を入力すると候補が表示されます。押して選択<br>
-      <span class="big">未登録の方は「🆕 新規利用者氏名」に手入力</span></li>
-  <li><b>③ 何を撮影しますか</b>　… 下の9つから選択</li>
-  <li><b>［📷 カメラを起動］</b> で撮影。<b>撮影済みの写真なら［🖼️ 写真ライブラリから選択］</b></li>
-  <li>確認の画面が出ます。<b>写真をタップすると大きく見えます</b>（もう一度タップで閉じる）<br>
-      <span class="big">保険証のときは「🤖 AI 判定中…」と出て、種類が自動で入ります</span></li>
-  <li>足りなければ <b>［📷 もう1枚］</b>、再撮影する場合は <b>［↺ 再撮影］</b>。
-      入力を間違えたときは <b>［← 情報修正に戻る］</b></li>
-  <li><b>［📤 送信する］</b>を押す。<b>「✓ 送信完了」</b>が出たら終わりです</li>
+  <li>メニューの<wbr> <b><span class="nb">［📸 撮影］</span></b> を<wbr>押す</li>
+  <li><b>①<wbr> 利用者</b>　… <b>🔍 名前で<wbr>検索</b> に<wbr>名前を<wbr>入力すると<wbr>候補が<wbr>表示されます。<wbr>押して<wbr>選択<br>
+      <span class="big">利用者が<wbr>未登録の<wbr>ときは<wbr><span class="nb">「🆕</span> 新規利用者<wbr><span class="nb">（未登録</span>・手入力）」を<wbr>押し、<wbr>氏名を<wbr>入力</span></li>
+  <li><b>② 何を<wbr>撮影しますか？</b>　…<wbr> 下の<wbr>9種類から<wbr>選択</li>
+  <li><b><span class="nb">［📷 カメラを起動］</span></b> で<wbr>撮影。<b>撮影済みの<wbr>写真なら<wbr><span class="nb">［🖼️ 写真ライブラリから選択］</span></b></li>
+  <li>確認の<wbr>画面が<wbr>出ます。<b>写真を<wbr>タップすると<wbr>拡大して<wbr>表示されます</b><span class="nb">（もう</span><wbr>一度<wbr>タップすると<wbr>閉じます）<br>
+      <span class="big"><span class="nb">「保険証・負担割合」</span>の<wbr>ときは<wbr><span class="nb">「AI 判定中…」</span>と<wbr>出て、<wbr>種類が<wbr>自動で<wbr>入ります</span></li>
+  <li>写真を<wbr>追加する<wbr>ときは<wbr> <b><span class="nb">［📷 もう 1 枚撮影する］</span></b> か<wbr> <b><span class="nb">［📁 もう 1 枚画像を選択］</span></b> を<wbr>押します。<br>
+      <wbr><span class="nb">「保険証・負担割合」</span>と<wbr><span class="nb">「利用者写真」</span>は<wbr>1枚ずつ<wbr>送信します。<wbr>撮影し直す<wbr>ときは<wbr> <b><span class="nb">［↺ 再撮影］</span></b> を<wbr>押します。<br>
+      入力を<wbr>間違えた<wbr>ときは<wbr> <b><span class="nb">［← 入力に戻る］</span></b> を<wbr>押します</li>
+  <li><b><span class="nb">［📤 送信する］</span></b>を<wbr>押す。<b><span class="nb">「✓ 送信完了」</span></b>が<wbr>表示されたら<wbr>完了です</li>
 </ol>
 
-<h3>③ で選択できる9つ</h3>
+<h3>② で<wbr>選択できる<wbr>9種類</h3>
 <table>
-  <tr><td>保険証</td><td>自己負担上限管理表</td><td>処置写真</td></tr>
-  <tr><td>家・駐車場</td><td>お薬手帳</td><td>検査データ</td></tr>
-  <tr><td>サマリー</td><td>利用者写真</td><td>その他</td></tr>
+  <tr><td>保険証・負担割合</td><td>自己負担上限管理表</td></tr>
+  <tr><td>処置写真</td><td>家・駐車場</td></tr>
+  <tr><td>お薬手帳</td><td>検査データ</td></tr>
+  <tr><td>サマリー</td><td>利用者写真</td></tr>
+  <tr><td colspan="2">その<wbr>他</td></tr>
 </table>
 
-<h3>保険証の種類は、AI が自動で決めます</h3>
+<h3>保険証の<wbr>種類は、<wbr><span class="nb">AI が</span><wbr>自動で<wbr>判定します</h3>
 
 <div class="know">
-  <p><span class="big">種類を自分で選択する必要はありません。</span>
-     撮影すると <b>「🤖 AI 判定中…」</b> と出て、そのあと <b>「🤖 AI 判定結果（修正可）」</b> として
-     種類が<b>すでに入った状態</b>で出ます。欄には <b>「🤖自動」</b> と付いています。</p>
-  <p><b>合っていれば、そのまま ［📤 送信する］ を押してください。</b></p>
-  <p><b>異なる場合は、その場で押して修正できます。</b>（修正した内容が送信されます）</p>
+  <p><span class="big">種類を<wbr>自分で<wbr>選択する<wbr>必要は<wbr>ありません。</span>
+     撮影すると<wbr> <b><span class="nb">「AI 判定中…」</span></b> と<wbr>表示され、<wbr>続けて<wbr> <b><span class="nb">「🤖 AI 判定結果（修正可）」</span></b> が<wbr>表示されます。<wbr>
+     種類の<wbr>欄は<b>すでに<wbr>入力された<wbr>状態</b>で、<b><span class="nb">「🤖自動」</span></b> の<wbr>表示が<wbr>付いています。</p>
+  <p><b>合っていれば、<wbr>そのまま<wbr> <wbr><span class="nb">［📤 送信する］</span> を<wbr>押してください。</b></p>
+  <p><b>異なる<wbr>場合は、<wbr>正しい<wbr>種類を<wbr>押して<wbr>修正できます。</b><span class="nb">（修正した</span><wbr>内容が<wbr>送信されます）</p>
 </div>
 
 <div class="note">
-  参考：AI が自動入力する種類は、<b>介護保険／医療保険／後期高齢者医療／公費／負担割合証</b> の5つです。
+  参考：<span class="nb">AI が</span>自動入力する種類は、<b><span class="nb">介護保険、</span>医療保険、後期高齢、公費、負担割合証</b> の5つです。
   医療保険と公費は、さらに細かい種類まで入ります。<b>いずれも選択する必要はありません。</b>
 </div>
 
 <div class="know">
-  <p><b>送信すると、LINE WORKS の「個人情報共有」グループに自動で通知が届きます。</b>
-     <b>そのあと、あらためて連絡しなくてかまいません。</b></p>
-  <p>通知には、<b>いちばん下に「📦 Box：」のリンク</b>が付きます。
-     <b>押すと、その写真が開きます</b>（複数枚送信した場合は、1枚ずつリンクが並びます）。</p>
-  <p><b>写真そのものは LINE WORKS に貼られません。</b>付くのはリンクだけです。</p>
+  <p><b>送信すると、<wbr>LINE WORKS の<wbr><span class="nb">「個人情報共有」</span>グループに<wbr>自動で<wbr>通知が<wbr>届きます。</b>
+     <b>その<wbr>あと、<wbr>あらためて<wbr>連絡しなくてかまいません。</b></p>
+  <p>通知には、<b>いちばん下に<wbr><span class="nb">「📦 Box」</span>の<wbr>リンク</b>が<wbr>付きます。<wbr>
+     <b>押すと、<wbr>その<wbr>写真が<wbr>開きます</b><span class="nb">（複数枚送信した</span><wbr>場合は、<wbr>1枚ずつリンクが<wbr>並びます）。</p>
+  <p><b>写真そのものは<wbr> LINE WORKS に<wbr>貼られません。</b>付くのは<wbr>リンクだけです。</p>
 </div>
 
-<h2 class="report">2. 📝 変更報告 — 変更内容の報告</h2>
+<h2 class="report">2. 📝 変更報告 — 変更内容の<wbr>報告</h2>
 
-<h3>まず、5つの種類から選択します</h3>
+<h3>まず、<wbr>10種類から<wbr>選択します</h3>
 <table>
-  <tr><th>📅 訪問予定変更</th><td>訪問日時の変更・休み・追加<br><b>→ さらに3つから選択します</b></td></tr>
-  <tr><th>📋 訪問プラン変更</th><td>入院・終了・休止・再開・退院<br><b>→ さらに4つから選択します</b></td></tr>
-  <tr><th>🆕 新規利用者追加</th><td>新しく始まる方</td></tr>
-  <tr><th>👤 ケアマネ変更</th><td>担当ケアマネの変更</td></tr>
-  <tr><th>🏥 かかりつけ医変更</th><td>主治医・医療機関の変更</td></tr>
+  <tr><th>📅 訪問予定変更</th><td>訪問日時の<wbr>変更・休み・追加<br><b>→ さらに<wbr>3つから<wbr>選択します</b></td></tr>
+  <tr><th>📋 訪問プラン変更</th><td>入院・終了・休止・再開・退院<br><b>→ さらに<wbr>4つから<wbr>選択します</b></td></tr>
+  <tr><th>🆕 新規利用者追加</th><td>新しく<wbr>利用を<wbr>始める<wbr>方</td></tr>
+  <tr><th>🎫 無料体験</th><td>無料体験の<wbr>登録、<wbr>日時の<wbr>変更・中止</td></tr>
+  <tr><th>🔁 契約・担会変更・中止</th><td>登録済みの<wbr>契約・担当者会議の<wbr>日時変更・延期・中止<br><b><span class="nb">（変更できる</span><wbr>予定が<wbr>ある<wbr>ときに<wbr>表示されます）</b></td></tr>
+  <tr><th>👤 ケアマネ変更</th><td>担当ケアマネの<wbr>変更</td></tr>
+  <tr><th>🏥 かかりつけ医変更</th><td>主治医・医療機関の<wbr>変更</td></tr>
+  <tr><th>🩺 介護度<wbr>変更</th><td>要支援・要介護の<wbr>区分の<wbr>変更</td></tr>
+  <tr><th>📨 区分<wbr>変更申請</th><td>区分<wbr>変更の<wbr>申請・却下の<wbr>連絡</td></tr>
+  <tr><th>👥 担会出欠・照会文</th><td>担当者会議の<wbr>出欠と、<wbr>照会への<wbr>回答</td></tr>
 </table>
 
-<h3>📅 と 📋 は、もう一段階 選択します</h3>
+<h3>📅 と<wbr> 📋 は、<wbr>続けて<wbr>報告の<wbr>内容を<wbr>選択します</h3>
 <table>
   <tr><th>📅 訪問予定変更</th>
-      <td><b>🔄 日時変更／訪問休み（振替有）</b>　・　<b>🚫 訪問休み（振替無し）</b>　・　<b>➕ 訪問追加</b></td></tr>
+      <td><b>🔄 日時変更／訪問休み<wbr><span class="nb">（振替有）</span></b><br><b>🚫 訪問休み<wbr><span class="nb">（振替無し）</span></b><br><b>➕ 訪問追加</b></td></tr>
   <tr><th>📋 訪問プラン変更</th>
-      <td><b>📋 プラン変更</b>（回数・曜日・時間など）　・　<b>🛑 訪問終了・休止</b>　・　<b>🏥 入院</b>　・　<b>▶ 訪問再開・退院</b></td></tr>
+      <td><b>📋 プラン変更</b><span class="nb">（回数</span>・曜日・時間・担当の<wbr>変更）<br><b>🛑 訪問終了・休止</b><br><b>🏥 入院</b><br><b>▶ 訪問再開・退院</b></td></tr>
 </table>
 
 <h3>手順</h3>
 <ol>
-  <li>メニューの <b>［📝 変更報告］</b> を押す</li>
-  <li>5つから、<b>報告したい種類</b>を押す（📅 と 📋 は、その後もう一段階 選択）</li>
-  <li><span class="big">画面の ① ② ③ … の順に、＊ の付いた欄を埋める</span><br>
-      <b>欄の内容は、種類ごとに異なります。</b>「任意」と付いている欄は、把握している範囲でかまいません</li>
-  <li><span class="big">緑の点線が付いた欄は、自動で入ったものです</span>（入力不要です）</li>
-  <li><span class="big">一番下で、通知するグループを選択</span><br>
+  <li>メニューの<wbr> <b><span class="nb">［📝 変更報告］</span></b> を<wbr>押す</li>
+  <li><b>報告したい<wbr>種類</b>を<wbr>押す<wbr><span class="nb">（📅</span> と<wbr> 📋 は、<wbr>続けて<wbr>報告の<wbr>内容を<wbr>選択）</li>
+  <li><span class="big">画面の<wbr> ① ② ③ …<wbr> の<wbr>順に、<wbr>＊ の<wbr>付いた<wbr>欄を<wbr>埋める</span><br>
+      <b>欄の<wbr>内容は、<wbr>種類ごとに<wbr>異なります。</b><span class="nb">「任意」</span>と<wbr>付いている<wbr>欄は、<wbr>把握している<wbr>範囲でかまいません</li>
+  <li><span class="big">緑の<wbr>点線が<wbr>付いた<wbr>欄は、<wbr>内容が<wbr>自動で<wbr>入力されています</span><span class="nb">（入力不要です）</span></li>
+  <li><span class="big">一番下で、<wbr>通知する<wbr>グループを<wbr>選択</span><br>
       <b>業務グループ</b>　／　<b>非常勤グループ</b>　／　<b>両方</b><br>
-      <span class="big">「両方」を選択すると、業務グループと非常勤グループへ同時に送信できます</span></li>
-  <li>確認画面で内容を確認し、<b>［送信する］</b></li>
+      <span class="big"><span class="nb">「両方」</span>を<wbr>選択すると、<wbr>業務グループと<wbr>非常勤グループへ<wbr>同時に<wbr>送信できます</span><br>
+      🔁 契約・担会変更・中止は、<wbr>前回の<wbr>通知と<wbr>同じ<wbr>グループへ<wbr>送信する<wbr>ため、<wbr>選択は<wbr>不要です</li>
+  <li><b><span class="nb">［確認する →］</span></b> を<wbr>押し、<wbr>確認画面で<wbr>内容を<wbr>確認して<wbr> <b><span class="nb">［📤 送信する］</span></b> を<wbr>押す</li>
 </ol>
 
 <div class="note">
-  <b>自分の名前（報告者）は、たいてい ① に最初から入っています。</b><br>
-  ただし <b>🔄 日時変更</b> の画面だけは <b>報告者の欄がありません</b>。
-  かわりに <b>② 訪問担当者</b> が報告者を兼ねます。
+  <b>報告者の欄はありません。</b>6桁の<span class="nb">パスワードで</span><span class="nb">開いた本人の</span>名前が、報告者として自動で記載されます。
 </div>
 
 <div class="note">
-  <b>入れ忘れた欄があると、その場所まで自動で戻ります。</b>赤くなっている欄を埋めてください。
+  <b>未入力の欄があると、その場所まで自動で戻ります。</b><span class="nb">赤くなっている</span>欄を埋めてください。
 </div>
 
-<h3>入力不要の欄（自動で入力されます）</h3>
+<h3>入力不要の<wbr>欄<wbr><span class="nb">（自動で</span><wbr>入力されます）</h3>
 <div class="know">
-  <p><b>緑の点線</b>が付いている欄は、<b>すでに自動で入っています</b>。
-     <b>合っていれば、そのままでかまいません。</b>異なる場合は、その場で修正できます。</p>
+  <p>次の<wbr>欄には、<b>内容が<wbr>自動で<wbr>入ります</b>。<wbr>事業所と<wbr>医療機関の<wbr>欄は、<wbr>内容が<wbr>自動で<wbr>入ると<b>緑の<wbr>点線</b>が<wbr>付きます。<wbr>
+     <b>合っていれば、<wbr>そのままでかまいません。</b>異なる<wbr>場合は、<wbr>その<wbr>場で<wbr>修正できます。</p>
   <p>
-     ・<b>報告者</b>　…　自分の名前<br>
-     ・<b>事業所</b>　…　選択した<b>ケアマネから</b>自動で入ります<br>
-     ・<b>医療機関</b>　…　選択した<b>医師に合わせて</b>自動で入ります<br>
-     ・<b>終了時刻</b>　…　開始時刻から自動で入ります<br>
-     ・<b>初回看護の時間</b>　…　<b>30分と決まっている</b>ため、開始時刻を選択すると自動で入力されます
+     ・<b>事業所</b>　…　選択した<b>ケアマネに<wbr>合わせて</b>自動で<wbr>入ります<br>
+     ・<b>医療機関</b>　…　選択した<b>医師に<wbr>合わせて</b>自動で<wbr>入ります<br>
+     ・<b>終了時刻</b>　…　<wbr><span class="nb">「訪問分数」</span>と<wbr><span class="nb">「開始時刻」</span>から<wbr>自動で<wbr>入ります<br>
+     ・<b>初回看護の<wbr>終了時刻</b>　…　開始時刻を<wbr>選択すると<wbr>自動で<wbr>入ります。<br>
+     　<wbr>初回看護の<wbr>時間は<wbr><span class="nb">「保険の種類」</span>の<wbr>欄で<wbr>選択した<wbr>内容で<wbr>決まります<wbr>（<b><span class="nb">「介護保険」</span>は<wbr>30分、<wbr><span class="nb">「医療保険」</span>と<wbr><span class="nb">「精神科」</span>は<wbr>35分</b>）。<wbr><span class="nb">「自費」</span>の<wbr>ときは、<wbr>初回看護の<wbr>欄は<wbr>表示されません<wbr>
   </p>
 </div>
 
 <div class="know">
-  <p><b>送信すると、選択したグループに自動で通知が届きます。</b></p>
-  <p>変更報告の通知は、<b>報告者・利用者・変更日・変更内容が すべて文字で記載されます</b>。
-     <b>リンクは付きません</b>（その文面だけで内容を確認できます）</p>
+  <p><b>送信すると、<wbr>選択した<wbr>グループに<wbr>自動で<wbr>通知が<wbr>届きます。</b></p>
+  <p>変更報告の<wbr>通知には、<b>報告者・利用者・変更日・変更内容が<wbr> すべて<wbr>文字で<wbr>記載されます</b>。
+     <b>リンクは<wbr>付きません</b><wbr><span class="nb">（その</span><wbr>文面だけで<wbr>内容を<wbr>確認できます）</p>
 </div>
 
-<h2 class="sched">3. 📅 予定表 — 毎日の訪問予定を見る</h2>
+<h2 class="sched">3. 📅 予定表 — 毎日の<wbr>訪問予定を<wbr>見る</h2>
 
 <div class="know">
-  <p><span class="big">予定表は、夕方に自動で入ります。</span>
-     <b>誰かが送信したり、貼り付けたりする必要はありません。</b></p>
-  <p><b>16時40分ごろから17時30分ごろまでの間</b>に、<b>次の日の分</b>が自動で入ります。
-     このため、<b>夕方に翌日の予定を確認できます</b>。</p>
+  <p><span class="big">翌日の<wbr>予定表は、<wbr>夕方に<wbr>自動で<wbr>掲載されます。</span>
+     <b>誰かが<wbr>送信したり、<wbr>貼り付けたりする<wbr>必要は<wbr>ありません。</b></p>
+  <p><b>16時40分ごろから<wbr>17時30分ごろ<span class="nb">までの間に</span></b>、<b>翌日の<wbr>予定表</b>が<wbr>自動で<wbr>掲載されます。</p>
 </div>
 
 <ol>
-  <li>メニューの <b>［📅 予定表］</b> を押す</li>
-  <li><span class="big">夕方 17時30分より前は「今日」、17時30分以降は「翌日」を先に表示します</span></li>
-  <li><b>［← 前の日］</b><b>［次の日 →］</b> で日付を切り替えられます。<b>［今日に戻る］</b>で戻れます</li>
-  <li><span class="big">指2本で広げると大きくなります</span>（＋ ・ − ・もとの大きさ のボタンもあります）</li>
-  <li>閉じるときは<b>黒い部分</b>を押す</li>
+  <li>メニューの<wbr> <b><span class="nb">［📅 予定表］</span></b> を<wbr>押す</li>
+  <li><span class="big">夕方<wbr> 17時30分より<wbr>前は<wbr><span class="nb">「今日」</span>、<wbr>17時30分以降は<wbr><span class="nb">「翌日」</span>を<wbr>先に<wbr>表示します</span></li>
+  <li><b><span class="nb">［← 前の日］</span></b><b><span class="nb">［次の日 →］</span></b> で<wbr>日付を<wbr>切り替えられます。<b><span class="nb">［今日に戻る］</span></b>で<wbr>戻れます</li>
+  <li>予定表を<wbr>押すと<wbr>大きく<wbr>表示されます。<span class="big">指2本で<wbr>広げると、<wbr>さらに<wbr>大きくなります</span><br><span class="nb">［＋］</span>と<wbr><span class="nb">［−］</span>の<wbr>ボタンでも<wbr>大きさを<wbr>変えられます。<wbr>矢印の<wbr>記号の<wbr>ボタンを<wbr>押すと、<wbr>予定表が<wbr>右に<wbr>回転します</li>
+  <li>閉じる<wbr>ときは<b>黒い<wbr>部分</b>を<wbr>押す</li>
 </ol>
 
 <div class="note">
-  <b>金曜は、土曜とその次の月曜の2枚</b>が入ります。<br>
-  予定表は<b>見るだけ</b>です。ここから変更はできません。変更は <b>［📝 変更報告］</b> から。
+  <b>金曜は、土曜と翌週の月曜の2枚</b>が掲載されます。<br>
+  予定表は<b>閲覧専用</b>です。ここから変更はできません。変更は <b><span class="nb">［📝 変更報告］</span></b> から報告してください。
 </div>
 
-<h2 class="notice">4. 📢 お知らせ — 事務所からの連絡</h2>
+<h2 class="notice">4. 📢 <wbr>お知らせ — 事務所からの<wbr>連絡</h2>
 
 <h3>確認</h3>
 <ol>
-  <li>メニューの <b>［📢 お知らせ］</b> を押すと、<b>新しい順</b>に並びます<br>
-      1つずつ <b>見出し</b>・<b>日付と送信者</b>・ボタンが出ます</li>
-  <li><b>赤い NEW</b> が付いているのは<b>3日以内</b>のものです</li>
-  <li><span class="big">［🖼️ 写真を見る］を押すと、写真が大きく開きます</span></li>
-  <li>たくさんあるときは <b>🔍 見出しで検索</b> に言葉を入力して絞り込めます</li>
+  <li>メニューの<wbr> <b><span class="nb">［📢 お知らせ］</span></b> を<wbr>押すと、<b>新しい<wbr>順</b>に<wbr>並びます<br>
+      <wbr>お知らせごとに、<b>見出し</b>・<b>日付と<wbr>送信者</b>・ボタンが<wbr>表示されます</li>
+  <li><b>赤い<wbr> NEW</b> は、<b>登録から<wbr>3日以内</b>の<wbr>お知らせに<wbr>付きます</li>
+  <li><span class="big"><span class="nb">［🖼️ 写真を見る］</span>を<wbr>押すと、<wbr>写真が<wbr>拡大して<wbr>表示されます</span><br>
+      <b><span class="nb">［📄 説明を見る］</span></b> の<wbr>ボタンが<wbr>ある<wbr>お知らせは、<wbr>ボタンを<wbr>押すと<wbr>説明の<wbr>ページが<wbr>開きます</li>
+  <li>お知らせの<wbr>件数が<wbr>多い<wbr>ときは<wbr> <b><span class="nb">「🔍 見出しで検索」</span></b>の<wbr>欄に<wbr>言葉を<wbr>入力して<wbr>絞り込めます</li>
 </ol>
 
 <h3>登録</h3>
 <ol>
-  <li><b>［＋ 新規登録］</b> を押す</li>
-  <li><b>① 送信者</b>　… 自分の名前が入っています</li>
-  <li><b>② 見出し</b>　… <b>300字まで・途中で改行できます</b>（例：事務所に用紙を置いています）</li>
-  <li><b>［📷 カメラを起動］</b> か <b>［🖼️ 写真ライブラリから選択］</b> で写真を1枚</li>
-  <li><b>［✓ 確認して送信］</b></li>
+  <li><b><span class="nb">［＋ 新規登録］</span></b> を<wbr>押す</li>
+  <li><b>① 送信者</b>　…<wbr> <wbr>自分の<wbr>名前が<wbr>入っています</li>
+  <li><b>② <wbr>見出し</b>　… <b>300字まで・途中で<wbr>改行できます</b><wbr><span class="nb">（例：事務所に</span><wbr>用紙を<wbr>置いています）</li>
+  <li><b><span class="nb">［📷 カメラを起動］</span></b> か<wbr> <b><span class="nb">［🖼️ 写真ライブラリから選択］</span></b> で、<wbr>写真を<wbr>撮影または<wbr>選択<br>
+      2枚目からは<wbr> <b><span class="nb">［📷 もう1枚撮影］</span></b> か<wbr> <b><span class="nb">［🖼️ ライブラリから追加］</span></b> で、<b>合計10枚まで</b>追加できます</li>
+  <li><b><span class="nb">［✓ 確認して送信］</span></b> を<wbr>押し、<wbr>内容を<wbr>確認して<wbr> <b><span class="nb">［📤 送信する］</span></b> を<wbr>押す</li>
 </ol>
 
 <div class="know">
-  <p><b>登録すると、LINE WORKS の「業務」と「非常勤」の両方に通知が送信されます。</b><br>
-     中身は <b>「📢 お知らせ」＋見出し＋リンク</b> の3行です。
-     <span class="big">リンクを押すと Sumire+ が開き、該当のお知らせが表示されます。</span></p>
-  <p><b>写真そのものは貼られません</b>（付くのはリンクだけ）。</p>
-  <p><b>PDF を付けられるのはパソコンからだけ</b>です。携帯からは写真1枚です。</p>
+  <p><b>登録すると、<wbr>LINE WORKS の<wbr>業務グループと<wbr>非常勤グループの<wbr>両方に<wbr>通知が<wbr>送信されます。</b><br>
+     通知の<wbr>内容は<wbr> <b><span class="nb">「📢 お知らせ」</span>・<wbr>見出し・リンク</b> です。<wbr>
+     <span class="big">リンクを<wbr>押すと<wbr> Sumire+ が<wbr>開き、<wbr>該当の<wbr>お知らせが<wbr>表示されます。</span></p>
+  <p><b>写真そのものは<wbr>貼られません</b><span class="nb">（付くのは</span><wbr>リンクだけ）。</p>
+  <p><b>PDF を<wbr>付けられるのは<wbr>パソコンからだけ</b>です。<wbr>携帯から<wbr>添付できるのは<wbr>写真だけです<wbr><span class="nb">（合計10枚まで）</span>。</p>
 </div>
 
 <h3>削除</h3>
 <div class="know">
-  <p>一覧の各お知らせの下にある <b>［🗑 このお知らせを削除］</b> を押します。<b>誰でも削除できます。</b>
-     間違えて登録したときは、その場で削除してかまいません。</p>
-  <p>削除したお知らせは、<b>30日間ゴミ箱に残ります</b>。</p>
-  <p><b>古いお知らせが自動で削除されることはありません。</b>不要になったら削除してください。</p>
+  <p>一覧の<wbr>各お知らせの<wbr>下に<wbr>ある<wbr> <b><span class="nb">［🗑 このお知らせを削除］</span></b> を<wbr>押します。<b>誰でも<wbr>削除できます。</b>
+     間違えて<wbr>登録した<wbr>ときは、<wbr>その<wbr>場で<wbr>削除してかまいません。</p>
+  <p>削除した<wbr>お知らせは、<b>30日間 Box の<wbr>ゴミ箱に<wbr>残ります</b>。</p>
+  <p>お知らせは、<b>登録から<wbr>30日で<wbr>自動で<wbr>削除されます</b>。<wbr>3日前から<wbr>一覧に<wbr> <b><span class="nb">［残す］</span></b> が<wbr>出ます。<b><span class="nb">［残す］</span></b> を<wbr>押した<wbr>お知らせは、<wbr>自動では<wbr>削除されません。</p>
 </div>
 
 <div class="stop">
   <h3>お願い</h3>
   <ol>
-    <li><b>利用者の写真や書類は、LINE WORKS に貼らないでください。</b>必ず Sumire+ から</li>
-    <li><b>6桁のパスワードは、人に教えないでください</b></li>
+    <li><b>利用者の<wbr>写真や<wbr>書類は、<wbr>LINE WORKS に<wbr>貼らないでください。</b>必ず<wbr> Sumire+ から<wbr>送信してください</li>
+    <li><b>6桁の<wbr>パスワードは、<wbr>人に<wbr>教えないでください</b></li>
   </ol>
 </div>
 
 <div class="foot">
-  2026-12-21 版　／　あわせて読む：<a href="lineworks_use.html">LINE WORKS の使い方</a>
+  2026-12-26 版　／　あわせて読む：<a href="lineworks_use.html">LINE WORKS の使い方</a>
 </div>
 
 </div>
