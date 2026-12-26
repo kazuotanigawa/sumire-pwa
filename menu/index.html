@@ -343,6 +343,8 @@
     // 🆕 (2597_) 預かり物＝予定表チェックの「📥 開く」から来た／「🗓 予定表チェックに戻る」で戻った の印を1つだけ。
     //   🚨 このページの中の変数だけ＝ブラウザの保存場所には書かない（D-138）＝パソコンごと・閉じれば消える。
     //   🚨 持つのは受付番号と来た所の印だけ（名前は運ばない）。1回渡したら消す・60秒を過ぎたら渡さない。
+    //   (出す_5439) 例外は1つ＝変更内容確認から看護定期訪問を開く時だけ、氏名の鍵・訪問パターンの鍵・初回の月を持つ。
+    //     受付番号で運ぶと、看護定期訪問の側に変更報告の記録を読む道が要るため。URL と保存場所に書かない・1回・60秒は同じ。
     var SHELL_TICKET_ = null;
     // 🆕 (2597_) 変更内容確認・予定表チェックの窓の「返事の宛先」（その窓から届いた合図の送り主と出どころ）。
     //   窓を出し直したら、ここへ中身の無い合図を1つ送る＝中の画面はそれを見て外枠に聞く。
@@ -993,6 +995,12 @@
             openInFrame('print&fax=teiki&ym=' + tkYm + '&from=teiki' + (tkTry ? '&try=1' : ''), '🖨️ 印刷');
           } else {
             if (frameTitle.textContent === '🩺 看護定期訪問') return;   // 下の題名と同じ字（カードの openInFrame とも同じ・3か所そろえる）
+            // (出す_5439) 変更内容確認の「看護定期訪問を開く」から来た時だけ預かる。形が1つでも違えば預からずに開く。月の指定（ym）か試しの指定（try）が付いた時は、窓の見分けの字が変わるので預からない。
+            if (d.from === 'entry' && !tkYm && !tkTry && typeof d.key === 'string' && d.key.trim() && d.key.length <= 40
+                && (d.pat === 'm1' || d.pat === 'm1x2' || d.pat === 'x2' || d.pat === 'm3')
+                && typeof d.first === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(d.first)) {
+              SHELL_TICKET_ = { view: 'teiki', key: d.key, pat: d.pat, first: d.first, at: Date.now() };
+            }
             openInFrame('teiki' + (tkYm ? '&ym=' + tkYm : '') + (tkTry ? '&try=1' : ''), '🩺 看護定期訪問');
           }
         } else if (d.to === 'yotei-run') {
@@ -1041,12 +1049,14 @@
           //   🚨 【else if の連鎖の中】に置く（最後の else の後ろだと「メニューに戻る」に化ける）。
           //   🆕 (2680_) irenew・lcmp も聞いてよい（預かり物は無いので必ず「無し」が返る＝開いたときに返事の宛先を覚えてもらうための合図）。
           //   🆕 (3320_/出す_3313) pc（ダッシュボード）・change（変更報告）も同じ＝開いたときに宛先を覚えてもらい、出し直したら「出しました」を送る（隠れた窓には「出た」がときどき届かない・2006_／2013_）。
-          if ((d.who !== 'pc' && d.who !== 'change' && d.who !== 'entry' && d.who !== 'ycheck' && d.who !== 'irenew' && d.who !== 'lcmp' && d.who !== 'pmemo' && d.who !== 'selfpay') || typeof d.id !== 'string' || !/^[A-Za-z0-9]{8,32}$/.test(d.id)) return;
+          //   (出す_5439) teiki（看護定期訪問）も聞いてよい＝変更内容確認から来た時だけ中身が返る。
+          if ((d.who !== 'pc' && d.who !== 'change' && d.who !== 'entry' && d.who !== 'ycheck' && d.who !== 'irenew' && d.who !== 'lcmp' && d.who !== 'pmemo' && d.who !== 'selfpay' && d.who !== 'teiki') || typeof d.id !== 'string' || !/^[A-Za-z0-9]{8,32}$/.test(d.id)) return;
           var tk = SHELL_TICKET_, ans = { type: 'sumire-ticket', id: d.id, who: d.who };
           if (tk && tk.view === d.who && shellCur_ === d.who && (Date.now() - tk.at) <= 60000) {
             SHELL_TICKET_ = null;
             if (tk.receipt) { ans.receipt = tk.receipt; ans.from = 'ycheck'; }
             if (tk.keep) ans.keep = true;
+            if (tk.key) { ans.key = tk.key; ans.pat = tk.pat; ans.first = tk.first; ans.from = 'entry'; }   // (出す_5439)
           } else {
             ans.none = true;
           }
