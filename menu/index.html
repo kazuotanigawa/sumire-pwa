@@ -304,6 +304,11 @@
     //   送る道具（push_plans.json の forms_teiki の entryVar）と作業のまとめ（day_summary.py の TEIKI_DECL）がこの行を読む。
     var EXEC_TEIKI = 'https://script.google.com/macros/s/AKfycbynG3JDpQQr6AOqKg78MJ_caZ8dPNVuIa2DL3RypAYfZ1soj8Rt4xfFSNYR_hl0gAOA/exec';
 
+    // (出す_5527・決定メモ 5516_ 決めたこと9) 医療保険照会と指示書更新は、その画面に必要なコードだけの版の入口を開く。同じ Apps Script プロジェクトの別のデプロイで、URL に秘密の値は入っていない。
+    //   公開の道具（forms_strip_push.js）が、変数の名前でこの2行を読む。不具合の時は、番号を空（''）にすると、主な版の同じ画面に戻る。
+    var EXEC_OQS = 'https://script.google.com/macros/s/AKfycbwfVRcfRhfFyplY-S_URNe5yUjwz2JigJcq3F6s7C8IGPOL7LIn6z6VH2Drlj4sqgDu/exec';
+    var EXEC_IRENEW = 'https://script.google.com/macros/s/AKfycby-6NnpIzPtUgGR-GAJMLcTLg93Ed-j3doQBmr0sXWoSZ622MqQR7jfeaHpEXDrSyR5/exec';
+
     var menuScreen = document.getElementById('menu-screen');
     var frameScreen = document.getElementById('frame-screen');
     var appFrame = document.getElementById('app-frame');
@@ -458,6 +463,8 @@
       var src = (view === 'change') ? '../index.html?view=pc&go=cr'
               : (view === 'entry')  ? (EXEC + '?view=todo')
               : (view === 'teiki' || view.indexOf('teiki&') === 0) ? (EXEC_TEIKI + '?view=' + view)
+              : (view === 'oqs' && EXEC_OQS) ? (EXEC_OQS + '?view=oqs')         // (出す_5527) 医療保険照会だけの版
+              : (view === 'irenew' && EXEC_IRENEW) ? (EXEC_IRENEW + '?view=irenew')   // (出す_5527) 指示書更新だけの版
               : (EXEC + '?view=' + view);
       if (SHELL_MULTI_FRAME) shellShowPane_(view, src);
       else { appFrame.src = src; shellWaitArm_(appFrame); shellWaitSync_(); }   // 🆕 (3583_) 札が切の道も、読み終わるまで犬を出す
